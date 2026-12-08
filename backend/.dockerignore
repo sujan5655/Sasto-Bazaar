@@ -1,0 +1,10 @@
+**/__pycache__
+*.pyc
+.env
+.git
+*.sqlite3
+ecommerce_db
+media/*
+staticfiles
+venv
+.venv

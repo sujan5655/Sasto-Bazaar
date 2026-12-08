@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/*
+  Sasto Bazaar design tokens
+  ink        – deep indigo, used for text and dark surfaces
+  marigold   – the market-stall yellow, reserved for primary actions
+  rhodo      – rhododendron crimson, for wishlist / best-seller accents
+  paper      – cool off-white page background
+*/
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui,
+    sans-serif;
+
+  --color-paper: #f4f6fb;
+
+  --color-ink: #13173a;
+  --color-ink-50: #eef0fb;
+  --color-ink-100: #e3e6fa;
+  --color-ink-200: #cbd0f0;
+  --color-ink-300: #a4abd6;
+  --color-ink-500: #5b6086;
+  --color-ink-700: #262c6b;
+
+  --color-marigold: #ffb81c;
+  --color-marigold-100: #fff0c7;
+  --color-marigold-600: #e59e00;
+
+  --color-rhodo: #e0305a;
+  --color-rhodo-100: #ffe1e8;
+
+  /* status colours (shared by customer and admin UIs) */
+  --color-leaf: #14825a;
+  --color-leaf-100: #d8f3e8;
+  --color-sky: #2e62d9;
+  --color-sky-100: #dfe8fd;
+  --color-amber-ink: #8a5a00;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-toast-in: toast-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.35s ease-out both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-dialog-in: dialog-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-grow-up: grow-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes grow-up {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.25);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Loading skeleton shimmer */
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    var(--color-ink-100) 30%,
+    #f6f7fe 50%,
+    var(--color-ink-100) 70%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
